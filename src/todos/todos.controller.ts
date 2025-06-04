@@ -1,17 +1,18 @@
 import { Controller, Get, Param } from '@nestjs/common';
 import { TodosService } from './todos.service';
+import { Todo } from 'src/interfaces';
 
 @Controller('todos')
 export class TodosController {
-    constructor(private todos:TodosService){}
+  constructor(private todos: TodosService) {}
 
-    @Get("all")
-    getAllTodos(){
-        return this.todos.allTodos();
-    }
+  @Get('all')
+  getAllTodos(): Promise<Error | Todo[]> {
+    return this.todos.allTodos();
+  }
 
-    @Get(":id")
-    getTodoById(@Param('id') id:number){
-        return this.todos.todoById(id);
-    }
+  @Get(':id')
+  getTodoById(@Param('id') id: number): Promise<Error | Todo> {
+    return this.todos.todoById(id);
+  }
 }
