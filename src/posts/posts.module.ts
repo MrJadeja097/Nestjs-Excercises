@@ -1,10 +1,11 @@
 import { Module } from '@nestjs/common';
 import { PostsService } from './posts.service';
 import { PostsController } from './posts.controller';
-import { UserService } from 'src/user/user.service';
+import { UserModule } from 'src/user/user.module';
 
 @Module({
-  providers: [PostsService, UserService],
+  imports : [UserModule],
+  providers: [PostsService],
   controllers: [PostsController]
 })
 export class PostsModule {}

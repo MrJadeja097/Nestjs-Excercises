@@ -10,16 +10,24 @@ export class PostsService {
           `https://jsonplaceholder.typicode.com/posts?userId=${userId}`,
           { method: 'Get' },
         );
-        return allPostFilteredbyUserId.json();
+        const data = await allPostFilteredbyUserId.json();
+      if (Object.keys(data).length == 0) {
+        throw new Error('NOT FOUND ANY USER.');
+      }
+      return data;
       } else {
         const allPosts = await fetch(
           'https://jsonplaceholder.typicode.com/posts',
           { method: 'Get' },
         );
-        return allPosts.json();
+        const data = await allPosts.json();
+      if (Object.keys(data).length == 0) {
+        throw new Error('NOT FOUND ANY DATA.');
+      }
+      return data;
       }
     } catch (error) {
-      return error;
+      return error ? error : new Error("Can not get any data.")
     }
   }
 
@@ -29,9 +37,13 @@ export class PostsService {
         `https://jsonplaceholder.typicode.com/posts/${id}`,
         { method: 'Get' },
       );
-      return postById.json();
+      const data = await postById.json();
+      if (Object.keys(data).length == 0) {
+        throw new Error('NOT FOUND ANY DATA.');
+      }
+      return data;
     } catch (error) {
-      return error;
+      return error ? error : new Error("Can not get any data.")
     }
   }
 }

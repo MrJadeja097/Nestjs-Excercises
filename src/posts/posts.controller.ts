@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
 import { PostsService } from './posts.service';
 import { UserService } from 'src/user/user.service';
 import { Post, User } from 'src/interfaces';
@@ -16,7 +16,7 @@ export class PostsController {
   }
 
   @Get(':id')
-  getPostsById(@Param('id') id: number) {
+  getPostsById(@Param('id' ,ParseIntPipe) id: number) {
     return this.posts.getPostsById(id);
   }
 

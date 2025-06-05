@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
 import { TodosService } from './todos.service';
 import { Todo } from 'src/interfaces';
 
@@ -12,7 +12,7 @@ export class TodosController {
   }
 
   @Get(':id')
-  getTodoById(@Param('id') id: number): Promise<Error | Todo> {
+  getTodoById(@Param('id', ParseIntPipe) id: number): Promise<Error | Todo> {
     return this.todos.todoById(id);
   }
 }
