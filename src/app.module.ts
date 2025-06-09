@@ -6,5 +6,6 @@ import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [UserModule, TodosModule, PostsModule, ConfigModule.forRoot()],
+  providers: [],
 })
 export class AppModule {}

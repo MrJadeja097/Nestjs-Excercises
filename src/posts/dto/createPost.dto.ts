@@ -11,7 +11,7 @@ export class CreatePostDto {
     example: 25,
     description: 'User Id for Post.',
   })
-  'userId': number;
+  userId: number;
 
   @IsInt()
   @IsNotEmpty()
@@ -22,7 +22,7 @@ export class CreatePostDto {
     example: 11,
     description: 'Post Id.',
   })
-  'id': number;
+  id: number;
 
   @IsString()
   @IsNotEmpty()
@@ -31,7 +31,7 @@ export class CreatePostDto {
     example: 'Post Title',
     description: 'Title of Post.',
   })
-  'title': string;
+  title: string;
 
   @IsString()
   @IsNotEmpty()
@@ -40,5 +40,5 @@ export class CreatePostDto {
     example: 'This is a body of post.',
     description: 'Write the body of the post.',
   })
-  'body': string;
+  body: string;
 }

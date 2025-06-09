@@ -1,10 +1,13 @@
 import { Module } from '@nestjs/common';
-import { UserService } from './user.service';
 import { UserController } from './user.controller';
+import { GetAllUserService } from './services/get-all-user.service';
+import { GetUserByIdService } from './services/get-user-by-id.service';
+import { CreateUserService } from './services/create-user.service';
+import { GetPaginatedUserDataService } from './services/get-paginated-user-data.service';
 
 @Module({
   controllers: [UserController],
-  providers: [UserService],
-  exports : [UserService]
+  providers: [ GetAllUserService, GetUserByIdService, CreateUserService, GetPaginatedUserDataService],
+  exports : [GetUserByIdService]
 })
 export class UserModule {}
