@@ -1,10 +1,13 @@
+import { AutoMap } from "@automapper/classes";
+
 export class CompanyDto {
 
+  @AutoMap()
   name: string;
 
-
+  @AutoMap()
   catchPhrase: string;
 
-
+  @AutoMap()
   bs: string;
 }

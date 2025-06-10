@@ -1,9 +1,14 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 import { ResponseUserDto } from '../dto/responseUser.dto';
 import { GetRequestUsers } from '../utils/GetRequesrUsers';
+import { UserDto } from '../dto/user.dto';
+import { getMapperToken } from '@automapper/nestjs';
+import { Mapper } from '@automapper/core';
+import { UserResponseDto } from '../dto/response Dtos/userResponse.dto';
 
 @Injectable()
 export class GetPaginatedUserDataService {
+  constructor(@Inject(getMapperToken()) private mapper: Mapper){}
       async getPaginatedUsers(page : number, limit : number): Promise<ResponseUserDto[] | HttpException> {
         try {
           const data: ResponseUserDto[] | HttpException =
@@ -14,25 +19,8 @@ export class GetPaginatedUserDataService {
           }
           let allUserData: ResponseUserDto[] = [];
           data.forEach((element) => {
-            let userResponses = new ResponseUserDto();
-    
-            userResponses.email = element.email;
-            userResponses.id = element.id;
-            userResponses.name = element.name;
-            userResponses.phone = element.phone;
-            userResponses.username = element.username;
-            userResponses.website = element.website;
-            userResponses.address.city = element.address.city;
-            userResponses.address.geo = element.address.geo;
-            userResponses.address.street = element.address.street;
-            userResponses.address.suite = element.address.suite;
-            userResponses.address.zipcode = element.address.zipcode;
-            userResponses.address.geo.lat = element.address.geo.lat;
-            userResponses.address.geo.lng = element.address.geo.lng;
-            userResponses.company.bs = element.company.bs;
-            userResponses.company.catchPhrase = element.company.catchPhrase;
-            userResponses.company.name = element.company.name;
-    
+            let userResponses = this.mapper.map(element, UserDto, UserResponseDto)
+            
             allUserData.push(userResponses);
           });
           return allUserData;

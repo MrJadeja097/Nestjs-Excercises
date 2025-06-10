@@ -3,7 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { GetAllUserService } from './services/get-all-user.service';
 import { GetUserByIdService } from './services/get-user-by-id.service';
 import { CreateUserService } from './services/create-user.service';
-import { createUserDto } from './dto/createUser.dto';
+import { createUserDto } from './dto/create Dtos/createUser.dto';
 import { CreateUserResponseDto } from './dto/createUserResponse.dto';
 import { ResponseUserDto } from './dto/responseUser.dto';
 import { GetPaginatedUserDataService } from './services/get-paginated-user-data.service';
