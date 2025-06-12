@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppDataSource } from './config/typeormConfig';
 import { AutomapperModule } from '@automapper/nestjs';
 import { classes } from '@automapper/classes';
+import { PostsModule } from './posts/posts.module';
 
 
 @Module({
@@ -15,6 +16,7 @@ import { classes } from '@automapper/classes';
            strategyInitializer: classes(),
          }),
     UsersModule,
+    PostsModule,
   ],
 })
 export class AppModule {}

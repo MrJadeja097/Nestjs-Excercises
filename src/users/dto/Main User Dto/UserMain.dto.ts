@@ -1,4 +1,5 @@
 import { AutoMap } from "@automapper/classes";
+import { Posts } from "src/posts/entities/posts.entity";
 
 export class UserMainDto{
     @AutoMap()
@@ -21,4 +22,7 @@ export class UserMainDto{
 
     @AutoMap()
     public updatedAt : Date
+
+    @AutoMap()
+    public posts: Posts[]
 }

@@ -1,10 +1,10 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToMany, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { BaseEntityClass } from './base.entity';
-import { Posts } from './posts.entity';
+import { Posts } from '../../posts/entities/posts.entity';
 
 @Entity({ name: 'user' })
 export class User extends BaseEntityClass {
-  @OneToMany(() => Posts, (posts) => posts.user)
+  
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -19,4 +19,7 @@ export class User extends BaseEntityClass {
 
   @Column({ type: 'varchar', length: 10 })
   mobileNo: string;
+
+  @OneToMany(() => Posts, (posts) => posts.userId)
+  posts: Posts[]
 }

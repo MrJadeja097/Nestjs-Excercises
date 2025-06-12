@@ -9,11 +9,13 @@ import {
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/Request User Dto/create-user.dto';
 import { UpdateUserDto } from './dto/Request User Dto/update-user.dto';
-import { CreateUserService } from '../services/create-user.service';
-import { GetAllUsersService } from 'src/services/get-all-users.service';
-import { GetUserByIdService } from 'src/services/get-user-by-id.service';
-import { UpdateUserService } from 'src/services/update-user.service';
-import { RemoveUserService } from 'src/services/remove-user.service';
+import { CreateUserService } from './services/create-user.service';
+import { GetAllUsersService } from './services/get-all-users.service';
+import { GetUserByIdService } from './services/get-user-by-id.service';
+import { RemoveUserService } from './services/remove-user.service';
+import { UpdateUserService } from './services/update-post.service';
+
+
 
 @Controller('users')
 export class UsersController {

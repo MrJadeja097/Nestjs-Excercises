@@ -1,6 +1,7 @@
 import { AutoMap } from '@automapper/classes';
 import { ApiProperty } from '@nestjs/swagger';
 import {
+  IsEmail,
   IsNotEmpty,
   IsString,
   Length,
@@ -29,7 +30,7 @@ export class CreateUserDto {
 
   @AutoMap()
   @ApiProperty({description: "User email", example:"Yashrajsinh@gmail.com"})
-  @IsString()
+  @IsEmail()
   @IsNotEmpty()
   public email: string;
 

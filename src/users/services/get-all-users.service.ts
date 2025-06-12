@@ -3,9 +3,9 @@ import { getMapperToken } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from 'src/users/entities/user.entity';
-import { UserMainDto } from 'src/users/dto/Main User Dto/UserMain.dto';
-import { UserResponseDto } from 'src/users/dto/Response User Dto/UserResponse.dto';
+import { User } from '../entities/user.entity';
+import { UserMainDto } from '../dto/Main User Dto/UserMain.dto';
+import { UserResponseDto } from '../dto/Response User Dto/UserResponse.dto';
 
 @Injectable()
 export class GetAllUsersService {

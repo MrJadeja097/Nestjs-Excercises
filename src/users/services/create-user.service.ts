@@ -1,11 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { getMapperToken } from '@automapper/nestjs';
 import { Mapper } from '@automapper/core';
-import { CreateUserDto } from 'src/users/dto/Request User Dto/create-user.dto';
-import { UserMainDto } from 'src/users/dto/Main User Dto/UserMain.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from 'src/users/entities/user.entity';
+
+import { User } from '../entities/user.entity';
+import { CreateUserDto } from '../dto/Request User Dto/create-user.dto';
+import { UserMainDto } from '../dto/Main User Dto/UserMain.dto';
 
 @Injectable()
 export class CreateUserService {
