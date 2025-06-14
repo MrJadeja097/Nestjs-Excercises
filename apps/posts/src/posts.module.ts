@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PostsController } from './posts.controller';
-import { RmqModule } from '@app/common';
+import { RabbitMQModule } from '@app/common';
 import { ConfigModule } from '@nestjs/config';
 import * as Joi from 'joi';
 import { AutoMapperProfile } from './profile/post.profile';
@@ -11,23 +11,30 @@ import { GetPostById } from './services/get-post-by-id.service';
 import { GetPostByUserId } from './services/get-post-by-user-id.service';
 import { AutomapperModule } from '@automapper/nestjs';
 import { classes } from '@automapper/classes';
-import { UsersModule } from 'apps/users/src/users.module';
 import { GetPostsAndUserDataService } from './services/get-posts-and-user-data.service';
 
 @Module({
-  imports: [RmqModule,
+  imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      validationSchema : Joi.object({
+      validationSchema: Joi.object({
         RABBIT_MQ_URL: Joi.string().required(),
-        RABBIT_MQ_POSTS_QUEUE: Joi.string().required()
-      })
+        RABBIT_MQ_POSTS_QUEUE: Joi.string().required(),
+      }),
     }),
-        AutomapperModule.forRoot({
-          strategyInitializer: classes(),
-        }),
-  UsersModule],
-  providers: [AutoMapperProfile, CreatePost, GetAllPosts, GetPostById, GetPaginetedPostsService, GetPostByUserId, GetPostsAndUserDataService],
-  controllers: [PostsController]
+    AutomapperModule.forRoot({
+      strategyInitializer: classes(),
+    }),RabbitMQModule
+  ],
+  providers: [
+    AutoMapperProfile,
+    CreatePost,
+    GetAllPosts,
+    GetPostById,
+    GetPaginetedPostsService,
+    GetPostByUserId,
+    GetPostsAndUserDataService,
+  ],
+  controllers: [PostsController],
 })
 export class PostsModule {}

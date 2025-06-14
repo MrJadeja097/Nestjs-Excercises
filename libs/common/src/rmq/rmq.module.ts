@@ -11,28 +11,28 @@ interface RmqModuleOptions {
   providers: [RmqService],
   exports: [RmqService],
 })
-export class RmqModule {
+export class RabbitMQModule {
   static register({ name }: RmqModuleOptions): DynamicModule {
-    console.log("Hello from rmq");
-    
     return {
-      module: RmqModule,
+      module: RabbitMQModule,
       imports: [
         ClientsModule.registerAsync([
           {
-            name,
+            name: name,
             useFactory: (configService: ConfigService) => ({
               transport: Transport.RMQ,
               options: {
-                urls: [configService.get<string>('RABBIT_MQ_URI')!],
-                queue: configService.get<string>(`RABBIT_MQ_${name}_QUEUE`),
+                // urls: [configService.get<string>('RABBIT_MQ_URI')!],
+                urls: ['amqp://rabbitmq:5672'],
+                // queue: configService.get<string>(`RABBIT_MQ_${name}_QUEUE`),
+                queue: 'POSTS',
               },
             }),
             inject: [ConfigService],
           },
         ]),
       ],
-      exports: [ClientsModule],
+      exports: [ClientsModule]
     };
   }
 }

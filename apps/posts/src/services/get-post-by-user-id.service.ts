@@ -22,6 +22,7 @@ export class GetPostByUserId {
 
         postDataByUserId.push(postResponses);
       });
+      
       return postDataByUserId;
     } catch (error) {
       return new HttpException('NOT FOUND ANY DATA.', HttpStatus.NOT_FOUND);

@@ -9,7 +9,7 @@ import { AutoMapperProfile } from './profiles/user.profile';
 import { classes } from '@automapper/classes';
 import { AutomapperModule } from '@automapper/nestjs';
 import * as Joi from 'joi';
-import { RmqModule } from '@app/common';
+import { RabbitMQModule } from '@app/common';
 import { GetUserAndServiceDataService } from './services/get-user-and-posts-data.service';
 
 @Module({
@@ -24,9 +24,10 @@ import { GetUserAndServiceDataService } from './services/get-user-and-posts-data
     AutomapperModule.forRoot({
       strategyInitializer: classes(),
     }),
-    RmqModule.register({
+    RabbitMQModule.register({
       name: 'POSTS'
     })
+    
   ],
   controllers: [UserController],
   providers: [

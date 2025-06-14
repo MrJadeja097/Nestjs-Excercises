@@ -23,12 +23,9 @@ export class GetUserAndServiceDataService {
               return new HttpException('NOT FOUND ANY DATA.', HttpStatus.NOT_FOUND);
             }
             let userResponses = this.mapper.map(data, UserDto, UserResponseDto);
-            const ansss = this.postsClient.emit('get_posts_from_this_user', userResponses);
-            console.log(ansss, userResponses);
-            
-            console.log("Called the service from user side");
+            const response = await this.postsClient.send('get_user_and_posts', {userResponses}).toPromise();
 
-    //   return userResponses;
+      return response;
     } catch (error) {
       return new HttpException('NOT FOUND ANY DATA.', HttpStatus.NOT_FOUND);
     }

@@ -24,9 +24,11 @@ services:
     volumes:
       - .:/usr/src/app
       - /usr/src/app/node_modules
+    ports:
+      - '3001:3001'
     
   rabbitmq:
-    image: rabbitmq
+    image: rabbitmq:4-management
     ports:
       - "5672:5672"    # RabbitMQ port
       - "15672:15672"  # Management plugin port

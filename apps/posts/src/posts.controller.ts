@@ -11,10 +11,9 @@ import { CreatePostResponseDto } from './dto/Response Post Dto/createPostRespons
 import { CreatePostDto } from './dto/Request Post Dto/createPost.dto';
 import { UserDto } from 'apps/users/src/dto/user.dto';
 import { GetPostsAndUserDataService } from './services/get-posts-and-user-data.service';
-import { CONTEXT, EventPattern, Payload } from '@nestjs/microservices';
+import { CONTEXT, Ctx, EventPattern, MessagePattern, Payload, RmqContext } from '@nestjs/microservices';
 import { UserResponseDto } from 'apps/users/src/dto/response Dtos/userResponse.dto';
-
-
+import { RmqService } from '@app/common';
 
 @ApiTags('Posts from JsonPlaceHolder')
 @Controller('posts')
@@ -22,10 +21,10 @@ export class PostsController {
   constructor(
     private getAllPosts : GetAllPosts,
     private getPostById : GetPostById,
-    private getPostByUserId : GetPostByUserId,
     private getPaginetedPosts : GetPaginetedPostsService,
     private createPost : CreatePost,
     private getPostsAndUserDataService: GetPostsAndUserDataService,
+    private rmqService: RmqService,
   ) {}
 
   @Get('all')
@@ -82,12 +81,10 @@ export class PostsController {
     return this.getPaginetedPosts.getPaginatedPosts(page, limit);
   }
 
-  @EventPattern('get_posts_from_this_user')
-    @ApiOkResponse({description: 'Post from respected id fetched successfully.'})
-  @ApiNotFoundResponse({ description: 'Post data not found.' })
-  async getPostsAndUserData( @Payload() userData: UserResponseDto  )/*: Promise<{ user: UserDto | HttpException; posts: PostDto[] | HttpException }| HttpException>*/ {
-    console.log("HELLO IN POSTS");
-    
-    return this.getPostsAndUserDataService.getPostsAndUserData(userData);
+  @MessagePattern('get_user_and_posts')
+  async getPostsAndUserData( @Payload() userData: {userResponses:UserResponseDto}, @Ctx() context: RmqContext  ) /*: Promise<{ user: UserDto | HttpException; posts: PostDto[] | HttpException }| HttpException>*/ {
+    const response = await this.getPostsAndUserDataService.getPostsAndUserData(userData);
+    this.rmqService.ack(context);
+    return response;
   }
 }
