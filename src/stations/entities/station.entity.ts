@@ -1,6 +1,14 @@
+import { ActiveRouteEntity } from 'src/active-routes/entities/activeRoute.entity';
 import { RailLineEntity } from 'src/rail-lines/entities/rail-line.entity';
 import { BaseCommonEntity } from 'src/utils/base.entity';
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity()
 export class StationEntity extends BaseCommonEntity {
@@ -27,10 +35,16 @@ export class StationEntity extends BaseCommonEntity {
   })
   longitude: number;
 
-  @ManyToOne(() => RailLineEntity)
+  @ManyToOne(() => RailLineEntity, (railLineEntity) => railLineEntity.id)
   @JoinColumn({
     name: 'rail_line_id',
     referencedColumnName: 'id',
   })
-  railLine: RailLineEntity;
+  railLine: number;
+
+  @OneToMany(() => ActiveRouteEntity, (activeRoute) => activeRoute.startStation)
+  startingRoutes: ActiveRouteEntity[];
+
+  @OneToMany(() => ActiveRouteEntity, (activeRoute) => activeRoute.endStation)
+  endingRoutes: ActiveRouteEntity[];
 }

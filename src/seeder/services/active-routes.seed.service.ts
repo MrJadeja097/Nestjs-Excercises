@@ -1,0 +1,85 @@
+import { faker } from '@faker-js/faker/.';
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { ActiveRouteEntity } from 'src/active-routes/entities/activeRoute.entity';
+import { StaffRole } from 'src/staff/entities/staff.entity';
+import { LogExecutionTime } from 'src/utils/executionTimeLogger.util';
+import { Repository } from 'typeorm';
+
+@Injectable()
+export class ActiveRoutesSeedService {
+  constructor(
+    @InjectRepository(ActiveRouteEntity)
+    private readonly activeRouteRepo: Repository<ActiveRouteEntity>,
+  ) {}
+
+  @LogExecutionTime()
+  async activeRouteSeeder(activeRoute_count: number) {
+    const activeRoutes: ActiveRouteEntity[] = await Promise.all(
+      Array(activeRoute_count)
+        .fill('')
+        .map(async (_, index) => {
+          const activeRoute = new ActiveRouteEntity();
+          activeRoute.name = faker.airline.flightNumber();
+          activeRoute.railLineId = getRailLine(index);
+          activeRoute.startStation = findStations(activeRoute.railLineId);
+          activeRoute.endStation = findStations(activeRoute.railLineId);
+          activeRoute.driver = getDriver(index)!;
+          activeRoute.back_guard = getDriver(index)!;
+          return activeRoute;
+        }),
+    );
+
+    return await this.activeRouteRepo.save(activeRoutes);
+  }
+}
+
+function getRailLine(index: number): number {
+  if (index < 4) {
+    return 1;
+  } else if (4 <= index && index < 8) {
+    return 2;
+  } else if (8 <= index && index < 12) {
+    return 3;
+  } else {
+    return 4;
+  }
+}
+
+function findStations(index: number): number {
+  if (index == 1) {
+    return faker.number.int({ min: 1, max: 15 });
+  } else if (index == 2) {
+    return faker.number.int({ min: 15, max: 30 });
+  } else if (index == 3) {
+    return faker.number.int({ min: 30, max: 45 });
+  } else {
+    return faker.number.int({ min: 45, max: 60 });
+  }
+}
+
+const occupied_drivers: number[] = [];
+const occupied_guards: number[] = []
+function getDriver(index: number) {
+  if (index > 0 && index <= 10) {
+    let selected_num = get_random_num(1, 15);
+    if (occupied_drivers.includes(selected_num)) {
+      getDriver(index);
+    } else {
+      occupied_drivers.push(selected_num);
+      return selected_num;
+    }
+  } else {
+    let selected_num = get_random_num(11, 20);
+    if (occupied_guards.includes(selected_num)) {
+      getDriver(index);
+    } else {
+      occupied_guards.push(selected_num);
+      return selected_num;
+    }
+  }
+}
+
+function get_random_num(min: number, max: number): number {
+  return faker.number.int({ min: min, max: max });
+}

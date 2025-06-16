@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { RoutesService } from './routes.service';
-import { RoutesController } from './routes.controller';
+import { ActiveRoutesService } from './routes.service';
+import { ActiveRoutesController } from './routes.controller';
 
 @Module({
-  controllers: [RoutesController],
-  providers: [RoutesService],
+  controllers: [ActiveRoutesController],
+  providers: [ActiveRoutesService],
 })
-export class RoutesModule {}
+export class ActiveRoutesModule {}
