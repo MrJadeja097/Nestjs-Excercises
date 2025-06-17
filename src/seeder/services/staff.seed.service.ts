@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker/.';
+import * as Faker from '@faker-js/faker';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { StaffEntity, StaffRole } from 'src/staff/entities/staff.entity';
@@ -11,7 +11,7 @@ export class StaffSeedService {
     @InjectRepository(StaffEntity)
     private readonly staffRepo: Repository<StaffEntity>,
   ) {}
-
+public faker = Faker.faker;
   @LogExecutionTime()
   async staffSeeder(staff_count: number) {
     const staff_members : StaffEntity[] = await Promise.all(
@@ -19,12 +19,12 @@ export class StaffSeedService {
         .fill('')
         .map(async (_, index) => {
           const staff = new StaffEntity();
-          staff.firstName = faker.person.firstName();
-          staff.lastName = faker.person.lastName();
-          staff.Address = faker.location.street();
-          staff.city = faker.location.city();
-          staff.mobileNumber = faker.phone.number();
-          staff.email = faker.internet.email();
+          staff.firstName = this.faker.person.firstName();
+          staff.lastName = this.faker.person.lastName();
+          staff.Address = this.faker.location.street();
+          staff.city = this.faker.location.city();
+          staff.mobileNumber = this.faker.phone.number();
+          staff.email = this.faker.internet.email();
           staff.role = getStaffRole(index);
 
           return staff;
@@ -35,7 +35,7 @@ export class StaffSeedService {
   }
 }
 
-function getStaffRole(index) {
+function getStaffRole(index: number) {
   if (index == 0) {
     return StaffRole.ADMIN
   } else if (index > 0 && index <= 10) {

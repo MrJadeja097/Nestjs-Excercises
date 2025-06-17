@@ -24,13 +24,13 @@ export class ActiveRouteEntity extends BaseCommonEntity {
   })
   endStation: number;
 
-  @Column({ type: 'int' })
+  @Column({  nullable: true})
   total_length: number; // IN KM
 
-  @Column({ type: 'int' })
+  @Column({ nullable: true})
   totla_time: number; // In Minutes
 
-  @Column({ type: 'int', array: true })
+  @Column({ type: 'int', array: true , nullable: true})
   stations_included: number[];
 
   @OneToOne(() => StaffEntity, (staffEntity) => staffEntity.activeRouteDriver)

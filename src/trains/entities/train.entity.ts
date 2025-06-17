@@ -1,3 +1,4 @@
+import { number } from "joi";
 import { ActiveRouteEntity } from "src/active-routes/entities/activeRoute.entity";
 import { BaseCommonEntity } from "src/utils/base.entity";
 import { Column, OneToMany, OneToOne, JoinColumn, Entity } from 'typeorm';
@@ -32,5 +33,5 @@ export class TrainEntity extends BaseCommonEntity{
         name: 'activeRoute_id',
         referencedColumnName : 'id'
     })
-    activeRoute = ActiveRouteEntity;
+    activeRoute = number;
 }

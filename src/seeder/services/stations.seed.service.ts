@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker/.';
+import * as Facker from '@faker-js/faker';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { StationEntity } from 'src/stations/entities/station.entity';
@@ -11,7 +11,7 @@ export class StationsSeedService {
     @InjectRepository(StationEntity)
     private readonly stationRepo: Repository<StationEntity>,
   ) {}
-
+  public faker = Facker.faker;
   @LogExecutionTime()
   async stationSeeder(station_count: number) {
     const stations: StationEntity[] = await Promise.all(
@@ -19,9 +19,9 @@ export class StationsSeedService {
         .fill('')
         .map(async (_, index) => {
           const station = new StationEntity();
-          station.name = faker.location.city()
-          station.latitude = faker.location.latitude()
-          station.longitude = faker.location.longitude()
+          station.name = this.faker.location.city()
+          station.latitude = this.faker.location.latitude()
+          station.longitude = this.faker.location.longitude()
           station.railLine = getRailLine(index);
           return station;
         }),
