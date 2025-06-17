@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ActiveRoutesModule } from './active-routes/routes.module';
 import { TrainsModule } from './trains/trains.module';
 import { StationsModule } from './stations/stations.module';
@@ -6,6 +6,9 @@ import { RailLinesModule } from './rail-lines/rail-lines.module';
 import { ConfigModule } from '@nestjs/config';
 import { StaffModule } from './staff/staff.module';
 import * as Joi from 'joi';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AppDataSource } from './config/typeorm-config';
+import { AuthenticateTokenMiddleware } from './Middlewares/token-check.middleware';
 
 @Module({
   imports: [
@@ -21,6 +24,7 @@ import * as Joi from 'joi';
       }),
       envFilePath: './.env',
     }),
+    TypeOrmModule.forRoot(AppDataSource.options),
     ActiveRoutesModule,
     TrainsModule,
     StationsModule,
@@ -29,4 +33,8 @@ import * as Joi from 'joi';
   ],
   providers: [],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(AuthenticateTokenMiddleware).forRoutes('*');
+  }
+}

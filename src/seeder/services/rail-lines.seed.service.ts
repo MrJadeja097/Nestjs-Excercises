@@ -11,7 +11,9 @@ export class RailLinesSeedService {
     @InjectRepository(RailLineEntity)
     private readonly railLineRepo: Repository<RailLineEntity>,
   ) {}
-public faker = Faker.faker;
+public  occupied_names : string[] = []
+
+private readonly faker = Faker.faker;
   @LogExecutionTime()
   async railLineSeeder(railLine_count: number) {
     const railLines: RailLineEntity[] = await Promise.all(
@@ -20,7 +22,7 @@ public faker = Faker.faker;
         .map(async (_, index) => {
           const railLine = new RailLineEntity();
           railLine.description = this.faker.lorem.words(11);
-          railLine.name = this.faker.location.ordinalDirection();
+          railLine.name = findUniqueName(index);
           railLine.totalLength = this.faker.number.int({ min: 400, max: 1500 });
           railLine.startStation = findStations(index);
           railLine.endStation = findStations(index);
@@ -34,13 +36,26 @@ public faker = Faker.faker;
 }
 
 function findStations(index: number): number {
-  if (index == 0) {
-    return this.faker.number.int({ min: 1, max: 15 });
-  } else if (index == 1) {
-    return this.faker.number.int({ min: 15, max: 30 });
-  } else if (index == 2) {
-    return this.faker.number.int({ min: 30, max: 45 });
+  const ranges = [
+    { min: 1, max: 15 },
+    { min: 15, max: 30 },
+    { min: 30, max: 45 },
+    { min: 45, max: 60 }
+  ];
+
+  const { min, max } = ranges[Math.min(index, ranges.length - 1)];
+  return Faker.faker.number.int({ min, max });
+}
+
+
+function findUniqueName(index: number) : string {
+  if (index == 1) {
+    return 'Southwest'
+  } else if (index == 2 ) {
+    return "NorthEast"
+  } else if (index == 3 ) {
+    return "NorthWest"
   } else {
-    return this.faker.number.int({ min: 45, max: 60 });
+    return "SouthEast"
   }
 }

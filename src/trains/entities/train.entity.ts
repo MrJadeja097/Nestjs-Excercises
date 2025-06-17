@@ -29,9 +29,5 @@ export class TrainEntity extends BaseCommonEntity{
     top_speed: number;
 
     @OneToOne(() => ActiveRouteEntity, (activeRoute) => activeRoute.trainId)
-    @JoinColumn({
-        name: 'activeRoute_id',
-        referencedColumnName : 'id'
-    })
     activeRoute = number;
 }

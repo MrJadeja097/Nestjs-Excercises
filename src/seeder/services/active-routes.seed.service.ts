@@ -50,13 +50,13 @@ function getRailLine(index: number): number {
 
 function findStations(index: number): number {
   if (index == 1) {
-    return this.faker.number.int({ min: 1, max: 15 });
+    return Faker.faker.number.int({ min: 1, max: 15 });
   } else if (index == 2) {
-    return this.faker.number.int({ min: 15, max: 30 });
+    return Faker.faker.number.int({ min: 15, max: 30 });
   } else if (index == 3) {
-    return this.faker.number.int({ min: 30, max: 45 });
+    return Faker.faker.number.int({ min: 30, max: 45 });
   } else {
-    return this.faker.number.int({ min: 45, max: 60 });
+    return Faker.faker.number.int({ min: 45, max: 60 });
   }
 }
 
@@ -85,7 +85,7 @@ function getGuard() {
 }
 
 function get_random_num(min: number, max: number): number {
-  return this.faker.number.int({ min: min, max: max });
+  return Faker.faker.number.int({ min: min, max: max });
 }
 
 
