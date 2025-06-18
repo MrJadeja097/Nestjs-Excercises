@@ -24,14 +24,14 @@ async function bootstrap() {
   // console.log('Seeding Stations...');
   // await stationSeedService.stationSeeder(60);
 
-  console.log('Seeding Rail Lines...');
+  // console.log('Seeding Rail Lines...');
   // await raillineSeedService.railLineSeeder(4);
 
   // console.log('Seeding Stations - railines...');
   // await stationSeedService.seedRailLinesIntoStations()
 
-  console.log('Seeding Active Routes...');
-  await activeRouteSeedService.activeRouteSeeder(16);
+  // console.log('Seeding Active Routes...');
+  // await activeRouteSeedService.activeRouteSeeder(16);
 
   await app.close();
   console.log('Seeding is complete.');

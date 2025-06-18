@@ -1,3 +1,4 @@
+import { AutoMap } from "@automapper/classes";
 import { number } from "joi";
 import { ActiveRouteEntity } from "src/active-routes/entities/activeRoute.entity";
 import { BaseCommonEntity } from "src/utils/base.entity";
@@ -14,20 +15,26 @@ export enum TrainStatus{
 export class TrainEntity extends BaseCommonEntity{
 
     @Column({type:'varchar', length: 30})
-    name: string
+  @AutoMap()
+    public name: string
 
     @Column({type: 'text', nullable: true})
-    description: string
+  @AutoMap()
+    public description: string
 
     @Column({type: 'enum', enum: TrainStatus, default:TrainStatus.ACTIVE})
-    status: TrainStatus
+  @AutoMap()
+    public status: TrainStatus
 
     @Column({type: 'int',  unsigned: true})
-    total_coaches : number;
+  @AutoMap()
+    public total_coaches : number;
 
     @Column({type: 'int',  unsigned: true})
-    top_speed: number;
+  @AutoMap()
+    public top_speed: number;
 
     @OneToOne(() => ActiveRouteEntity, (activeRoute) => activeRoute.trainId)
-    activeRoute = number;
+  @AutoMap()
+    public activeRoute = number;
 }

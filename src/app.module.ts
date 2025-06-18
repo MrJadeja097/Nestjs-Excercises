@@ -35,6 +35,6 @@ import { AuthenticateTokenMiddleware } from './Middlewares/token-check.middlewar
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(AuthenticateTokenMiddleware).forRoutes('*');
+    consumer.apply(AuthenticateTokenMiddleware).forRoutes('staff');
   }
 }

@@ -1,10 +1,7 @@
 import { AutoMap } from '@automapper/classes';
-import { AutomapperModule } from '@automapper/nestjs';
-
 import {
   Column,
   CreateDateColumn,
-  DeleteDateColumn,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -12,7 +9,7 @@ import {
 export class BaseCommonEntity {
   @AutoMap()
   @PrimaryGeneratedColumn()
-  id: number;
+  public id: number;
 
   @AutoMap()
   @CreateDateColumn({
@@ -33,5 +30,5 @@ export class BaseCommonEntity {
 
   @AutoMap()
   @Column({ type: 'boolean', default: 0 })
-  isDeleted: boolean;
+  public isDeleted: boolean;
 }

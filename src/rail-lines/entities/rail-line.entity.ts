@@ -1,3 +1,4 @@
+import { AutoMap } from '@automapper/classes';
 import { ActiveRouteEntity } from 'src/active-routes/entities/activeRoute.entity';
 import { StationEntity } from 'src/stations/entities/station.entity';
 import { BaseCommonEntity } from 'src/utils/base.entity';
@@ -10,43 +11,50 @@ export class RailLineEntity extends BaseCommonEntity {
     length: 100,
     unique: true,
   })
-  name: string;
+    @AutoMap()
+  public name: string;
 
   @Column({
     type: 'text',
     nullable: true,
   })
-  description: string;
+  @AutoMap()
+  public description: string;
 
   @ManyToOne(() => StationEntity, (stationEntity) => stationEntity.id)
   @JoinColumn({
     name: 'start_station_id',
     referencedColumnName: 'id',
   })
-  startStation: number;
+  @AutoMap()
+  public startStation: number;
 
   @ManyToOne(() => StationEntity, (stationEntity) => stationEntity.id)
   @JoinColumn({
     name: 'end_station_id',
     referencedColumnName: 'id',
   })
-  endStation: number;
+  public endStation: number;
 
   @Column({type: 'float'})
-  totalLength: number;
+  @AutoMap()
+  public totalLength: number;
 
   @Column({
     type: 'integer',
     default: 0,
   })
-  totalStations: number;
+  @AutoMap()
+  public totalStations: number;
 
   @Column({
     type: 'boolean',
     default: false,
   })
-  isActive: boolean;
+  @AutoMap()
+  public isActive: boolean;
 
   @OneToMany(()=> ActiveRouteEntity, (activeRoutes) => activeRoutes.railLineId)
-  activeRoutes: ActiveRouteEntity[]
+  @AutoMap()
+  public activeRoutes: ActiveRouteEntity[]
 }

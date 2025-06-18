@@ -4,9 +4,6 @@ import { UpdateStaffDto } from './dto/Staff Request Dtos/update-staff.dto';
 
 @Injectable()
 export class StaffService {
-  create(createStaffDto: CreateStaffDto) {
-    return 'This action adds a new staff';
-  }
 
   findAll() {
     return `This action returns all staff`;

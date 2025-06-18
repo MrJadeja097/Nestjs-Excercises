@@ -8,7 +8,7 @@ async function bootstrap() {
     logger: new Logger('logs'),
   });
   const config = new DocumentBuilder()
-    .setTitle('Railways Management')
+    .setTitle('Railway Management')
     .setDescription('This application is used for managing railways system.')
     .setVersion('1.0')
     .addBearerAuth(

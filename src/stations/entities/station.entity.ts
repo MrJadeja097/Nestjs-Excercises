@@ -1,3 +1,4 @@
+import { AutoMap } from '@automapper/classes';
 import { ActiveRouteEntity } from 'src/active-routes/entities/activeRoute.entity';
 import { RailLineEntity } from 'src/rail-lines/entities/rail-line.entity';
 import { BaseCommonEntity } from 'src/utils/base.entity';
@@ -7,7 +8,6 @@ import {
   JoinColumn,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn,
 } from 'typeorm';
 
 @Entity()
@@ -17,7 +17,8 @@ export class StationEntity extends BaseCommonEntity {
     length: 100,
     unique: true,
   })
-  name: string;
+  @AutoMap()
+  public name: string;
 
   @Column({
     type: 'decimal',
@@ -25,7 +26,8 @@ export class StationEntity extends BaseCommonEntity {
     scale: 8,
     nullable: true,
   })
-  latitude: number;
+  @AutoMap()
+  public latitude: number;
 
   @Column({
     type: 'decimal',
@@ -33,18 +35,22 @@ export class StationEntity extends BaseCommonEntity {
     scale: 8,
     nullable: true,
   })
-  longitude: number;
+  @AutoMap()
+  public longitude: number;
 
   @ManyToOne(() => RailLineEntity, (railLineEntity) => railLineEntity.id)
   @JoinColumn({
     name: 'rail_line_id',
     referencedColumnName: 'id',
   })
-  railLine: number;
+  @AutoMap()
+  public railLine: number;
 
   @OneToMany(() => ActiveRouteEntity, (activeRoute) => activeRoute.startStation)
-  startingRoutes: ActiveRouteEntity[];
+  @AutoMap()
+  public startingRoutes: ActiveRouteEntity[];
 
   @OneToMany(() => ActiveRouteEntity, (activeRoute) => activeRoute.endStation)
-  endingRoutes: ActiveRouteEntity[];
+  @AutoMap()
+  public endingRoutes: ActiveRouteEntity[];
 }

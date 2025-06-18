@@ -6,6 +6,9 @@ import { GetAllStaffService } from './services/get-all-staff.service';
 import { AuthGuard } from 'src/Guards/tokenAuth.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { LoggingInterceptor } from 'src/Interceptors/logging.interceptor';
+import { CreateStaffService } from './services/create-staff.service';
+import { GetStaffByArgsService } from './services/get-staff-by-args.service';
+import { StaffEntity } from './entities/staff.entity';
 
 @UseInterceptors(LoggingInterceptor)
 @ApiBearerAuth('access-token')
@@ -15,11 +18,13 @@ export class StaffController {
   constructor(
     private readonly staffService: StaffService,
     private readonly getAllStaffService: GetAllStaffService,
+    private readonly createStaffService: CreateStaffService,
+    private readonly getStaffByArgsService: GetStaffByArgsService,
   ) {}
 
   @Post()
   create(@Body() createStaffDto: CreateStaffDto) {
-    return this.staffService.create(createStaffDto);
+    return this.createStaffService.create(createStaffDto);
   }
 
   @Get('all')
@@ -40,5 +45,10 @@ export class StaffController {
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.staffService.remove(+id);
+  }
+
+  @Post('find-user-by-args')
+  findStaffByArgs(@Body() staffColums: Partial<StaffEntity>){
+    return this.getStaffByArgsService.findByArgs(staffColums)
   }
 }
